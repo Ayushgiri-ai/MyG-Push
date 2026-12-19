@@ -2,168 +2,341 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://api.github.com; img-src data:; base-uri 'none'; form-action 'none'">
-<title>GitPush Mobile - Upload folders, files and ZIPs to GitHub from any browser</title>
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#4f46e5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MyG-Push">
+<meta name="description" content="MyG-Push: push ZIPs, folders and files to a GitHub repository from any phone, tablet or browser. One file, no server, no install.">
+<title>MyG-Push - push ZIPs, folders and files to GitHub from any device</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%236366f1'/%3E%3Cpath d='M20 28V13M13.5 19.5L20 13l6.5 6.5' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
 <style>
-:root{--bg:#0d1117;--card:#161b22;--bd:#30363d;--tx:#e6edf3;--mu:#8b949e;--ac:#2f81f7;--ok:#3fb950;--er:#f85149;--wr:#d29922}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:12px;max-width:900px;margin-inline:auto}
-h1{font-size:1.25rem;margin:6px 0 2px}h2{font-size:1rem;margin:0 0 8px}
-.sub{color:var(--mu);font-size:.85rem;margin-bottom:12px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:12px}
-label{display:block;font-size:.8rem;color:var(--mu);margin:8px 0 3px}
-input[type=text],input[type=password],input[type=number],select,textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:10px;font-size:16px;font-family:inherit}
-textarea{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;min-height:260px}
-button,.btn{background:#21262d;color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:10px 14px;font-size:14px;cursor:pointer;display:inline-block}
-button.pri,.btn.pri{background:var(--ac);border-color:var(--ac);color:#fff}
-button.ok{background:var(--ok);border-color:var(--ok);color:#041}
-button.sm{padding:2px 7px;font-size:12px}
-button:disabled{opacity:.5}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.row>*{flex:0 0 auto}.grow{flex:1 1 200px!important}
-.chk{display:flex;gap:6px;align-items:flex-start;font-size:.85rem;color:var(--mu);margin-top:8px}
-.chk input{margin-top:4px}
-.hide{display:none!important}
-#drop{border:2px dashed var(--bd);border-radius:10px;padding:14px;text-align:center;color:var(--mu);margin-top:10px}
-#drop.over{border-color:var(--ac);color:var(--tx)}
-#tree{max-height:45vh;overflow:auto;border:1px solid var(--bd);border-radius:8px;padding:6px;background:var(--bg);font-size:14px}
-#tree details{margin-left:12px}#tree summary{cursor:pointer;padding:3px 0;list-style:none;display:flex;gap:6px;align-items:center}
-#tree summary::-webkit-details-marker{display:none}
-#tree summary.sel{background:#1f6feb33;border-radius:5px}
-.f{display:flex;gap:6px;align-items:center;margin-left:12px;padding:2px 0}
-.nm{flex:1;word-break:break-all}.sz{color:var(--mu);font-size:.75rem}
-.pend{display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--bd);font-size:.85rem}
-.pend span.p{flex:1;word-break:break-all}
-.b-new{color:var(--ok)}.b-rep{color:var(--wr)}.b-del{color:var(--er)}.b-same{color:var(--mu)}
-#log{font:12px ui-monospace,Menlo,monospace;max-height:200px;overflow:auto;color:var(--mu)}
-#log .e{color:var(--er)}#log .g{color:var(--ok)}#log .w{color:var(--wr)}
-.pill{background:#1f6feb33;border-radius:99px;padding:2px 9px;font-size:.8rem}
-.warn{color:var(--wr);font-size:.8rem;margin-top:6px}
-.note{color:var(--mu);font-size:.8rem;margin-top:6px}
-.grp{border:1px solid var(--bd);border-radius:8px;padding:8px;margin-bottom:8px;background:var(--bg)}
-.grp details summary{cursor:pointer;color:var(--mu);font-size:.8rem;margin-top:6px}
-pre{background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px;overflow:auto;max-height:45vh;font:12px/1.35 ui-monospace,Menlo,Consolas,monospace;margin:6px 0}
-progress{width:100%;height:12px;margin-top:8px}
+:root{color-scheme:light;--bg:#f5f6fb;--card:#ffffff;--soft:#eef0f9;--bd:#e0e4f0;--tx:#141a2e;--mu:#5a6483;--ac:#4f46e5;--ac2:#8b5cf6;--acink:#ffffff;--acbg:rgba(79,70,229,.10);--ok:#0b8a5c;--okbg:rgba(11,138,92,.12);--wr:#9a5600;--wrbg:rgba(217,119,6,.14);--er:#c62828;--erbg:rgba(198,40,40,.11);--sh:0 1px 2px rgba(20,26,46,.06),0 8px 24px rgba(20,26,46,.06)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0a0d17;--card:#121727;--soft:#1a2038;--bd:#262e4a;--tx:#e9ecf9;--mu:#9aa3c4;--ac:#8c97ff;--ac2:#b794ff;--acink:#0a0d17;--acbg:rgba(140,151,255,.14);--ok:#3ddc97;--okbg:rgba(61,220,151,.14);--wr:#ffb454;--wrbg:rgba(255,180,84,.15);--er:#ff7b7b;--erbg:rgba(255,123,123,.14);--sh:none}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0a0d17;--card:#121727;--soft:#1a2038;--bd:#262e4a;--tx:#e9ecf9;--mu:#9aa3c4;--ac:#8c97ff;--ac2:#b794ff;--acink:#0a0d17;--acbg:rgba(140,151,255,.14);--ok:#3ddc97;--okbg:rgba(61,220,151,.14);--wr:#ffb454;--wrbg:rgba(255,180,84,.15);--er:#ff7b7b;--erbg:rgba(255,123,123,.14);--sh:none}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) calc(14px + env(safe-area-inset-right)) calc(110px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left))}
+.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
+.i.lg{width:30px;height:30px}.i.sm{width:16px;height:16px;vertical-align:-3px}
+code{font:.85em ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--soft);padding:1px 6px;border-radius:6px}
 a{color:var(--ac)}
+h1,h2,h3{margin:0}
+.mu{color:var(--mu)}.sz{color:var(--mu);font-size:.78rem}.hide{display:none!important}
+
+/* header */
+.top{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.top .logo{width:42px;height:42px;flex:none}
+.top h1{font-size:1.45rem;letter-spacing:-.02em;line-height:1.1}
+.top h1 b{background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.top .tag-line{color:var(--mu);font-size:.85rem;line-height:1.3}
+.top .grow{flex:1;min-width:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:4px 11px;font-size:.78rem;color:var(--mu);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:inherit}
+button.chip{cursor:pointer;color:var(--tx)}
+button.chip:hover{border-color:var(--ac)}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:var(--sh)}
+.card>h2{font-size:1.02rem;display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:99px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;font-size:.8rem;font-weight:700;flex:none}
+.card>h2 .push{margin-left:auto}
+label.l{display:block;font-size:.8rem;color:var(--mu);margin:12px 0 5px;font-weight:600}
+input[type=text],input[type=password],input[type=number],select,textarea{width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:11px 12px;font-size:16px;font-family:inherit;min-height:44px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--acbg)}
+textarea{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;min-height:240px;line-height:1.45}
+.pw{position:relative}.pw input{padding-right:50px}
+.pw button{position:absolute;right:4px;top:4px;bottom:4px;width:40px;padding:0}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--ac);flex:none;margin:1px 0 0}
+progress{width:100%;height:10px;margin-top:10px;accent-color:var(--ac)}
+details>summary{cursor:pointer}
+
+/* buttons */
+button,.btn{font:inherit;font-size:.92rem;font-weight:600;background:var(--soft);color:var(--tx);border:1px solid var(--bd);border-radius:12px;padding:0 16px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:transform .08s,filter .15s}
+button:active,.btn:active{transform:scale(.97)}
+button:hover:not(:disabled),.btn:hover{filter:brightness(1.05)}
+button.pri,.btn.pri{background:linear-gradient(135deg,var(--ac),var(--ac2));border-color:transparent;color:#fff}
+button.ok{background:var(--ok);border-color:transparent;color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) button.ok{color:#06210f}}
+:root[data-theme=dark] button.ok{color:#06210f}
+button.ghost{background:transparent}
+button.danger{color:var(--er)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,.btn:focus-visible,summary:focus-visible,.tile:focus-within{outline:3px solid var(--acbg);outline-offset:1px;border-color:var(--ac)}
+.ib{min-height:36px;width:36px;padding:0;border-radius:10px;background:transparent;border:1px solid transparent;color:var(--mu)}
+.ib:hover:not(:disabled){background:var(--soft);color:var(--tx)}
+.ib.danger:hover{color:var(--er)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>.grow,.grow{flex:1 1 180px;min-width:0}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;color:var(--mu);margin-top:11px;cursor:pointer}
+.warn{color:var(--wr);font-size:.82rem;margin-top:8px}
+.note{color:var(--mu);font-size:.82rem;margin-top:8px}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.how div{background:var(--soft);border-radius:12px;padding:9px 10px;font-size:.78rem;color:var(--mu);line-height:1.35}
+.how b{display:block;color:var(--tx);font-size:.82rem;margin-bottom:1px}
+@media (max-width:520px){.how{grid-template-columns:1fr}}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:10px}
+.tile{display:flex;flex-direction:column;gap:4px;align-items:flex-start;background:var(--soft);border:1px solid var(--bd);border-radius:16px;padding:14px;cursor:pointer;min-height:104px;transition:transform .08s,border-color .15s}
+.tile:active{transform:scale(.98)}.tile:hover{border-color:var(--ac)}
+.tile b{font-size:.98rem}.tile span{color:var(--mu);font-size:.78rem;line-height:1.3}
+.tile.main{background:linear-gradient(135deg,var(--ac),var(--ac2));border-color:transparent;color:#fff}
+.tile.main span{color:rgba(255,255,255,.85)}
+#drop{border:2px dashed var(--bd);border-radius:14px;padding:14px;text-align:center;color:var(--mu);margin-top:12px;font-size:.85rem}
+#drop.over{border-color:var(--ac);color:var(--tx);background:var(--acbg)}
+
+/* tree */
+#tree{max-height:46vh;overflow:auto;border:1px solid var(--bd);border-radius:14px;padding:6px;background:var(--bg);font-size:.92rem;-webkit-overflow-scrolling:touch}
+#tree details{margin-left:14px;border-left:1px solid var(--bd);padding-left:6px}
+#tree>details{margin-left:0;border-left:0;padding-left:0}
+#tree summary{list-style:none;display:flex;gap:6px;align-items:center;padding:2px 4px;border-radius:10px;min-height:38px}
+#tree summary::-webkit-details-marker{display:none}
+#tree summary:hover,.f:hover{background:var(--soft)}
+#tree summary.sel{background:var(--acbg);box-shadow:inset 0 0 0 1px var(--ac)}
+.f{display:flex;gap:6px;align-items:center;margin-left:8px;padding:2px 4px;border-radius:10px;min-height:38px}
+.nm{flex:1;word-break:break-all;min-width:0;display:flex;gap:7px;align-items:center}
+.nm .i{color:var(--mu)}
+summary .nm .i{color:var(--ac)}
+
+/* tags */
+.tag{display:inline-block;font-size:.7rem;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap;letter-spacing:.01em}
+.t-new{color:var(--ok);background:var(--okbg)}.t-rep{color:var(--wr);background:var(--wrbg)}.t-del{color:var(--er);background:var(--erbg)}
+.t-mv{color:var(--ac);background:var(--acbg)}.t-mu{color:var(--mu);background:var(--soft)}
+.pend{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--bd);font-size:.86rem}
+.pend .p{flex:1;word-break:break-all;min-width:0}.pend .p small{display:block;color:var(--mu)}
+#pending{max-height:42vh;overflow:auto}
+
+/* review */
+.grp{border:1px solid var(--bd);border-radius:14px;padding:11px;margin-bottom:10px;background:var(--bg)}
+.grp .chk{margin-top:0}
+.grp details summary{color:var(--mu);font-size:.82rem;margin-top:9px;min-height:32px;display:flex;align-items:center}
+.stepper{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.stepper .pill{min-width:90px;text-align:center}
+.pill{background:var(--acbg);color:var(--ac);border-radius:99px;padding:4px 12px;font-size:.82rem;font-weight:700}
+pre{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px;overflow:auto;max-height:44vh;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:8px 0}
+.dl{white-space:pre-wrap;word-break:break-all;font:12px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:0 8px}
+.dl.add{background:var(--okbg)}.dl.del{background:var(--erbg)}.dl.gap{color:var(--mu);text-align:center}
+#diffOut{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:8px 0;max-height:52vh;overflow:auto}
+
+/* log + compat */
+#log{font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;max-height:210px;overflow:auto;color:var(--mu)}
+#log .e{color:var(--er)}#log .g{color:var(--ok)}#log .w{color:var(--wr)}
+.crow{display:flex;gap:8px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--bd);font-size:.86rem;flex-wrap:wrap}
+.crow .tag{min-width:48px;text-align:center}.crow .d{color:var(--mu);font-size:.8rem}
+
+/* sticky bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:10px calc(14px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));background:var(--card);border-top:1px solid var(--bd);box-shadow:0 -8px 24px rgba(0,0,0,.12)}
+.bar .in{max-width:880px;margin:0 auto;display:flex;gap:12px;align-items:center}
+.bar .t{flex:1;min-width:0;font-size:.88rem}.bar .t b{display:block}.bar .t span{color:var(--mu);font-size:.78rem}
+footer{color:var(--mu);font-size:.8rem;text-align:center;padding:10px 6px}
+footer b{color:var(--tx)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<h1>📤 GitPush Mobile</h1>
-<div class="sub">Upload folders, files and ZIPs to a GitHub repository from any browser, with full control over where every file lands. No terminal, no Git, no server. Your token only ever goes to api.github.com.</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+ <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5"/></symbol>
+ <symbol id="i-zip" viewBox="0 0 24 24"><path d="M5 3h14v18H5z"/><path d="M12 3v3m0 2v3m0 2v3"/><path d="M10 16h4v3h-4z"/></symbol>
+ <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 20h16"/></symbol>
+ <symbol id="i-files" viewBox="0 0 24 24"><path d="M8 3h7l4 4v11H8z"/><path d="M5 7v14h11"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+ <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+ <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20l1-4L16 5l3 3L8 19z"/></symbol>
+ <symbol id="i-move" viewBox="0 0 24 24"><path d="M4 12h14M13 6l6 6-6 6"/></symbol>
+ <symbol id="i-diff" viewBox="0 0 24 24"><path d="M8 4v10M3 9h10M12 19h9"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6"/><path d="M20 4v7h-7"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></symbol>
+ <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></symbol>
+ <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+ <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+ <symbol id="i-newfolder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M12 10v5M9.5 12.5h5"/></symbol>
+ <symbol id="i-newfile" viewBox="0 0 24 24"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M12 12v5M9.5 14.5h5"/></symbol>
+ <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+ <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 3c4 2 6 6 5 11l-3 3H10l-3-3c-1-5 1-9 5-11z"/><circle cx="12" cy="10" r="1.6"/><path d="M9 20l3-2 3 2"/></symbol>
+ <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v4"/></symbol>
+</svg>
 
 <datalist id="dirs"></datalist>
 
-<div class="card" id="cConn">
-  <h2>1) Connect</h2>
-  <label>Personal Access Token</label>
-  <input type="password" id="token" placeholder="github_pat_... or ghp_..." autocomplete="off" autocapitalize="off" spellcheck="false">
-  <div class="chk"><input type="checkbox" id="remember"><span>Remember the token on this device (localStorage). Leave this off on shared devices and on <code>github.io</code> domains (storage is shared by every page on the same domain).</span></div>
-  <label>Repository URL (or owner/repo)</label>
-  <input type="text" id="repoUrl" placeholder="https://github.com/Let-s-Code-India/my-repo" autocapitalize="off" spellcheck="false">
-  <div class="row" style="margin-top:10px">
-    <button class="pri" id="btnConnect">🔌 Connect &amp; crawl</button>
-    <span id="who" class="pill hide"></span>
+<div class="wrap">
+  <header class="top">
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#lg)"/><path d="M20 28V13M13.5 19.5L20 13l6.5 6.5" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="12" cy="30" r="2.2" fill="#fff" opacity=".9"/><circle cx="28" cy="30" r="2.2" fill="#fff" opacity=".9"/></svg>
+    <div class="grow">
+      <h1>MyG-<b>Push</b></h1>
+      <div class="tag-line">Push ZIPs, folders and files to GitHub from any phone, tablet or browser.</div>
+    </div>
+    <button class="ib" id="btnTheme" aria-label="Switch light or dark theme" title="Switch light or dark theme"><svg class="i"><use id="themeUse" href="#i-moon"/></svg></button>
+  </header>
+  <div class="chips">
+    <span class="chip hide" id="chUser"></span>
+    <span class="chip hide" id="chRate" title="GitHub API requests left this hour"></span>
+    <span class="chip">Your token only goes to api.github.com</span>
   </div>
-  <div class="warn" id="connWarn"></div>
+
+  <section class="card" id="cConn">
+    <h2><span class="num">1</span>Connect</h2>
+    <label class="l" for="token">Personal access token</label>
+    <div class="pw">
+      <input type="password" id="token" placeholder="github_pat_... or ghp_..." autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <button class="ib" id="btnEye" type="button" aria-label="Show or hide token"><svg class="i"><use href="#i-eye"/></svg></button>
+    </div>
+    <label class="chk"><input type="checkbox" id="remember"><span>Remember the token on this device. Leave this off on shared devices and on <code>github.io</code> (all pages under one <code>github.io</code> name share browser storage).</span></label>
+    <label class="l" for="repoUrl">Repository URL or owner/repo</label>
+    <input type="text" id="repoUrl" placeholder="https://github.com/you/your-repo" autocapitalize="off" autocorrect="off" spellcheck="false" inputmode="url">
+    <div class="chips" id="recent" style="margin:10px 0 0"></div>
+    <div class="row" style="margin-top:14px">
+      <button class="pri" id="btnConnect"><svg class="i"><use href="#i-plug"/></svg>Connect and crawl</button>
+    </div>
+    <div class="warn" id="connWarn"></div>
+    <div id="initBox" class="hide" style="margin-top:10px">
+      <div class="note">This repository is empty, so there is nothing to push onto yet.</div>
+      <button class="pri" id="btnInit" style="margin-top:8px"><svg class="i"><use href="#i-plus"/></svg>Create README.md as the first commit</button>
+    </div>
+    <div class="how">
+      <div><b>1. Token</b>Fine-grained, one repo, Contents: read and write.</div>
+      <div><b>2. Add</b>Drop a ZIP, folder or files. Review where each file lands.</div>
+      <div><b>3. Push</b>One tap. Big uploads are split into safe batches.</div>
+    </div>
+  </section>
+
+  <section class="card hide" id="cMain">
+    <h2><span class="num">2</span>Repository</h2>
+    <div class="row">
+      <select id="branch" class="grow" aria-label="Branch"></select>
+      <button id="btnReload" class="ib" aria-label="Reload from GitHub" title="Reload from GitHub"><svg class="i"><use href="#i-refresh"/></svg></button>
+    </div>
+    <div class="warn" id="treeWarn"></div>
+    <label class="l" for="target">Destination folder for new imports (tap the pin on a folder, or type a path; empty means the repo root)</label>
+    <div class="row">
+      <input type="text" id="target" class="grow" list="dirs" placeholder="(repo root)" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <button id="btnRoot">Root</button>
+    </div>
+    <label class="l" for="filter">Find a file or folder</label>
+    <input type="text" id="filter" placeholder="Type part of a name..." autocapitalize="off" autocorrect="off" spellcheck="false">
+    <div id="tree" style="margin-top:10px"></div>
+    <div class="row" style="margin-top:10px">
+      <button id="btnNew"><svg class="i sm"><use href="#i-newfile"/></svg>New file</button>
+      <button id="btnNewDir"><svg class="i sm"><use href="#i-newfolder"/></svg>New folder</button>
+      <button class="ghost" id="btnExpand">Expand all</button>
+      <button class="ghost" id="btnCollapse">Collapse all</button>
+    </div>
+  </section>
+
+  <section class="card hide" id="cUp">
+    <h2><span class="num">3</span>Add to the repository</h2>
+    <div class="tiles">
+      <label class="tile main"><svg class="i lg"><use href="#i-zip"/></svg><b>ZIP</b><span>Unzipped here. Best for AI output and projects.</span><input type="file" id="fZip" accept=".zip,application/zip" multiple hidden></label>
+      <label class="tile"><svg class="i lg"><use href="#i-folder"/></svg><b>Folder</b><span>Whole folder with its subfolders.</span><input type="file" id="fFolder" webkitdirectory multiple hidden></label>
+      <label class="tile"><svg class="i lg"><use href="#i-files"/></svg><b>Files</b><span>Pick one or many files.</span><input type="file" id="fFiles" multiple hidden></label>
+    </div>
+    <div class="row" style="margin-top:10px"><button id="btnDirModern" class="hide"><svg class="i sm"><use href="#i-folder"/></svg>Folder (alternative picker)</button></div>
+    <label class="chk"><input type="checkbox" id="autoZip" checked><span>Also unzip <code>.zip</code> files chosen with Files or dropped</span></label>
+    <label class="chk"><input type="checkbox" id="skipNM" checked><span>Skip <code>node_modules</code> (always skipped: <code>.git</code>, <code>__MACOSX</code>, <code>.DS_Store</code>, <code>Thumbs.db</code>)</span></label>
+    <label class="l" for="ignExtra">Extra ignore patterns (comma or new line, e.g. <code>*.log, dist/, .env</code>)</label>
+    <input type="text" id="ignExtra" placeholder="none" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <div class="note" id="capNote"></div>
+    <div class="note">Nothing is uploaded yet. Every import opens a review first, where you pick wrapper folders, destinations and individual files, and see the final structure.</div>
+    <div id="drop">Desktop: drag and drop ZIPs, folders or files here</div>
+  </section>
+
+  <section class="card hide" id="cReview">
+    <h2><span class="num">3b</span><span id="rvTitle">Review import</span></h2>
+    <div class="note" id="rvHint" style="margin-top:0"></div>
+    <label class="l" for="rvBase">Destination folder in the repo (empty = repo root)</label>
+    <input type="text" id="rvBase" list="dirs" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="(repo root)">
+    <label class="l">Wrapper folder levels to remove (the outer folder that only exists because of how the ZIP or folder was made)</label>
+    <div class="stepper"><button id="rvMinus" aria-label="Keep one more level">−</button><span class="pill" id="rvStrip">0</span><button id="rvPlus" aria-label="Remove one more level">+</button><span class="note" id="rvWrap" style="margin:0"></span></div>
+    <label class="l" for="rvPolicy">If a file already exists in the repo</label>
+    <select id="rvPolicy"><option value="overwrite">Overwrite when the content differs (identical files are skipped)</option><option value="skip">Keep the existing file, skip mine</option></select>
+    <label class="chk" id="rvKeepWrap"><input type="checkbox" id="rvKeep" checked><span>Add a <code>.gitkeep</code> file to empty folders (Git cannot store empty folders)</span></label>
+    <label class="chk"><input type="checkbox" id="rvSh" checked><span>Mark <code>.sh</code> files as executable (ZIPs that carry permissions keep them anyway)</span></label>
+    <h2 style="margin:18px 0 8px;font-size:.95rem">What goes where</h2>
+    <div id="revGroups"></div>
+    <h2 style="margin:14px 0 4px;font-size:.95rem">Resulting structure</h2>
+    <div class="note" id="rvStats" style="margin-top:0"></div>
+    <pre id="rvPreview"></pre>
+    <div class="row"><button class="ok" id="rvApply"><svg class="i"><use href="#i-check"/></svg>Add to staging</button><button id="rvCancel" class="ghost"><svg class="i"><use href="#i-x"/></svg>Discard</button><span class="sz" id="rvQueue"></span></div>
+  </section>
+
+  <section class="card hide" id="cEdit">
+    <h2><span class="num"><svg class="i sm" style="vertical-align:-2px"><use href="#i-edit"/></svg></span><span id="edTitle">Text file</span></h2>
+    <label class="l" for="edPath">Path inside the repository</label>
+    <input type="text" id="edPath" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <label class="l" for="edText">Content</label>
+    <textarea id="edText" spellcheck="false" autocapitalize="off" autocorrect="off"></textarea>
+    <div class="row" style="margin-top:12px"><button class="pri" id="edSave"><svg class="i"><use href="#i-check"/></svg>Stage change</button><button id="edClose" class="ghost">Close</button></div>
+  </section>
+
+  <section class="card hide" id="cDiff">
+    <h2><span class="num"><svg class="i sm" style="vertical-align:-2px"><use href="#i-diff"/></svg></span><span id="dfTitle">Changes</span></h2>
+    <div id="diffOut"></div>
+    <div class="row" style="margin-top:10px"><button id="dfClose" class="ghost">Close</button></div>
+  </section>
+
+  <section class="card hide" id="cCommit">
+    <h2><span class="num">4</span>Review and push <span class="pill push" id="pCount">0</span></h2>
+    <div class="sz" id="pSize" style="margin:-4px 0 6px"></div>
+    <div id="pending"></div>
+    <div class="warn" id="wfWarn"></div>
+    <label class="l" for="msg">Commit message</label>
+    <input type="text" id="msg" value="Update via MyG-Push">
+    <div class="row">
+      <div class="grow"><label class="l" for="batch">Files per commit (0 = one commit)</label><input type="number" id="batch" value="100" min="0" step="10" inputmode="numeric"></div>
+      <div class="grow"><label class="l" for="brMode">Push to</label><select id="brMode"><option value="current">The selected branch</option><option value="new">A new branch (then open a pull request)</option></select></div>
+    </div>
+    <div id="brNewWrap" class="hide"><label class="l" for="brName">New branch name</label><input type="text" id="brName" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+    <label class="chk"><input type="checkbox" id="inline" checked><span>Send small text files inline (far fewer API requests). Turn this off if a file ever comes out wrong.</span></label>
+    <progress id="prog" class="hide" value="0" max="1"></progress>
+    <div class="row" style="margin-top:14px">
+      <button class="ok" id="btnCommit"><svg class="i"><use href="#i-rocket"/></svg>Commit and push</button>
+      <button id="btnStop" class="hide danger"><svg class="i sm"><use href="#i-stop"/></svg>Stop after this batch</button>
+      <button id="btnClear" class="ghost"><svg class="i sm"><use href="#i-trash"/></svg>Clear staging</button>
+    </div>
+    <div id="result" class="hide" style="margin-top:14px"></div>
+  </section>
+
+  <section class="card">
+    <h2>Activity log <span class="push"><button class="ib" id="btnCopyLog" aria-label="Copy log" title="Copy log"><svg class="i"><use href="#i-copy"/></svg></button></span></h2>
+    <div id="log"></div>
+  </section>
+
+  <section class="card">
+    <h2>Device check <span class="push"><button class="ib" id="btnCopyCompat" aria-label="Copy report" title="Copy report"><svg class="i"><use href="#i-copy"/></svg></button></span></h2>
+    <div class="note" style="margin-top:0">What this browser can do. If something fails on your device, copy this report into an issue.</div>
+    <div id="compat" style="margin-top:8px"></div>
+  </section>
+
 </div>
 
-<div class="card hide" id="cMain">
-  <h2>2) Repository structure</h2>
-  <div class="row">
-    <label style="margin:0">Branch</label>
-    <select id="branch" class="grow"></select>
-    <button id="btnReload">🔄 Reload</button>
-  </div>
-  <div class="warn" id="treeWarn"></div>
-  <label>Default destination folder for new imports (tap 📍 next to a folder, or type a path; empty = repo root)</label>
-  <div class="row">
-    <input type="text" id="target" class="grow" list="dirs" placeholder="example/assets" autocapitalize="off" spellcheck="false">
-    <button id="btnRoot">/ Root</button>
-  </div>
-  <div id="tree" style="margin-top:10px"></div>
-  <div class="row" style="margin-top:8px">
-    <button id="btnNew">➕ New text file</button>
-    <button id="btnExpand">⊞ Expand all</button>
-    <button id="btnCollapse">⊟ Collapse all</button>
+<div class="bar hide" id="bar" role="region" aria-label="Staged changes">
+  <div class="in">
+    <div class="t"><b id="barTxt">0 changes staged</b><span id="barSub"></span></div>
+    <button class="ok" id="barGo"><svg class="i"><use href="#i-rocket"/></svg>Review and push</button>
   </div>
 </div>
-
-<div class="card hide" id="cUp">
-  <h2>3) Add a ZIP, folder or files</h2>
-  <div class="row">
-    <label class="btn pri">🗜️ ZIP (auto-unzip)<input type="file" id="fZip" accept=".zip,application/zip" multiple hidden></label>
-    <label class="btn pri">📁 Folder<input type="file" id="fFolder" webkitdirectory multiple hidden></label>
-    <label class="btn">📄 Files<input type="file" id="fFiles" multiple hidden></label>
-    <button id="btnDirModern" class="hide">📂 Folder (alt picker)</button>
-  </div>
-  <div class="chk"><input type="checkbox" id="autoZip" checked><span>Also unzip <code>.zip</code> files that are chosen through the Files button or dropped</span></div>
-  <div class="chk"><input type="checkbox" id="skipNM" checked><span>Skip <code>node_modules</code> folders (always skipped: <code>.git</code>, <code>__MACOSX</code>, <code>.DS_Store</code>, <code>Thumbs.db</code>)</span></div>
-  <div class="note" id="capNote"></div>
-  <div class="note">Nothing is uploaded yet. Every import first opens a <b>review</b> where you decide wrapper folders, destinations and per-file inclusion, and you see the final structure before it is staged.</div>
-  <div id="drop">Desktop: drag &amp; drop ZIPs, folders or files here</div>
-</div>
-
-<div class="card hide" id="cReview">
-  <h2 id="rvTitle">Review import</h2>
-  <div class="note" id="rvHint"></div>
-  <label>Destination folder in the repo (empty = repo root)</label>
-  <input type="text" id="rvBase" list="dirs" autocapitalize="off" spellcheck="false" placeholder="(repo root)">
-  <label>Wrapper folder levels to remove (the outer folder that only exists because of how the archive or folder was made)</label>
-  <div class="row"><button id="rvMinus">−</button><span class="pill" id="rvStrip">0</span><button id="rvPlus">+</button><span class="note" id="rvWrap"></span></div>
-  <label>If a file already exists in the repo</label>
-  <select id="rvPolicy"><option value="overwrite">Overwrite when the content differs (identical files are skipped automatically)</option><option value="skip">Keep the existing file, skip mine</option></select>
-  <div class="chk" id="rvKeepWrap"><input type="checkbox" id="rvKeep" checked><span>Add a <code>.gitkeep</code> file to empty folders (Git cannot store empty folders)</span></div>
-  <div class="chk"><input type="checkbox" id="rvSh" checked><span>Mark <code>.sh</code> files as executable (ZIPs that carry permissions keep them anyway)</span></div>
-  <h2 style="margin-top:14px">What goes where</h2>
-  <div id="revGroups"></div>
-  <h2 style="margin-top:10px">Resulting structure in the repo</h2>
-  <div class="note" id="rvStats"></div>
-  <pre id="rvPreview"></pre>
-  <div class="row"><button class="ok" id="rvApply">✅ Add to staging</button><button id="rvCancel">✖ Discard this import</button><span class="sz" id="rvQueue"></span></div>
-</div>
-
-<div class="card hide" id="cEdit">
-  <h2 id="edTitle">Text file</h2>
-  <label>Path inside the repository</label>
-  <input type="text" id="edPath" autocapitalize="off" spellcheck="false">
-  <label>Content</label>
-  <textarea id="edText" spellcheck="false"></textarea>
-  <div class="row" style="margin-top:8px">
-    <button class="pri" id="edSave">✅ Stage change</button>
-    <button id="edClose">✖ Close</button>
-  </div>
-</div>
-
-<div class="card hide" id="cCommit">
-  <h2>4) Commit &amp; push <span class="pill" id="pCount">0</span> <span class="sz" id="pSize"></span></h2>
-  <div id="pending"></div>
-  <div class="warn" id="wfWarn"></div>
-  <label>Commit message</label>
-  <input type="text" id="msg" value="Upload files via GitPush Mobile">
-  <div class="row">
-    <div class="grow"><label>Files per commit (0 = everything in one commit)</label><input type="number" id="batch" value="100" min="0" step="10"></div>
-    <div class="grow"><label>Push to</label><select id="brMode"><option value="current">The selected branch</option><option value="new">A new branch (then open a pull request)</option></select></div>
-  </div>
-  <div id="brNewWrap" class="hide"><label>New branch name</label><input type="text" id="brName" autocapitalize="off" spellcheck="false"></div>
-  <div class="chk"><input type="checkbox" id="inline" checked><span>Send small text files inline (far fewer API requests; turn this off if a file ever comes out wrong)</span></div>
-  <progress id="prog" class="hide" value="0" max="1"></progress>
-  <div class="row" style="margin-top:10px">
-    <button class="ok" id="btnCommit">🚀 Commit &amp; push</button>
-    <button id="btnClear">🧹 Clear staging</button>
-  </div>
-  <div id="result" class="hide" style="margin-top:12px"></div>
-</div>
-
-<div class="card"><h2>Log</h2><div id="log"></div></div>
 
 <script>
 'use strict';
+const VERSION='1.0.0';
 const $=s=>document.querySelector(s);
-const S={token:'',scopes:null,owner:'',repo:'',branch:'',prBase:'',wantBranch:'',existing:new Map(),dirs:[],staged:new Map(),queue:[],cur:null,busy:false};
+const mk=st=>({get(k){try{return st.getItem(k)}catch{return null}},set(k,v){try{st.setItem(k,v)}catch{}},del(k){try{st.removeItem(k)}catch{}}});
+const store=mk(window.localStorage||{getItem(){return null},setItem(){},removeItem(){}}),sstore=mk(window.sessionStorage||{getItem(){return null},setItem(){},removeItem(){}});
+const S={token:'',scopes:null,owner:'',repo:'',branch:'',prBase:'',wantBranch:'',existing:new Map(),dirs:[],items:[],staged:new Map(),queue:[],cur:null,busy:false,connected:false,msgDirty:false,stop:false,lastPush:null,rate:null};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(1)+' MB';
+const ic=(n,c='')=>`<svg class="i ${c}"><use href="#i-${n}"/></svg>`;
+const ib=(act,p,icon,label,cls='')=>`<button class="ib ${cls}" data-act="${act}" data-path="${esc(p)}" aria-label="${label}" title="${label}">${ic(icon)}</button>`;
+const tag=(cls,txt)=>`<span class="tag ${cls}">${txt}</span>`;
 function log(m,c){const d=document.createElement('div');d.textContent=new Date().toLocaleTimeString()+'  '+m;if(c)d.className=c;$('#log').prepend(d);}
 const encRef=b=>b.split('/').map(encodeURIComponent).join('/');
 const IGNORE=/(^|\/)(__MACOSX|\.DS_Store|\.git|Thumbs\.db)(\/|$)/i;
@@ -174,12 +347,66 @@ const joinPath=(a,b)=>cleanPath(cleanPath(a)+'/'+cleanPath(b));
 const ignored=p=>IGNORE.test(p)||($('#skipNM').checked&&NM.test(p));
 const normName=s=>s.toLowerCase().replace(/\.zip$/,'').replace(/[^a-z0-9]/g,'');
 
+/* ---------- extra ignore patterns (simple globs) ---------- */
+let ignCache={src:null,res:[]};
+function globRe(g){
+  g=g.replace(/^\.?\//,'');const dir=g.endsWith('/');g=g.replace(/\/+$/,'');
+  const re=g.replace(/[.+^${}()|[\]\\]/g,'\\$&').replace(/\*\*/g,'\u0001').replace(/\*/g,'[^/]*').replace(/\?/g,'[^/]').replace(/\u0001/g,'.*');
+  return {re:new RegExp('^'+re+'$','i'),dir,slash:g.includes('/')};
+}
+function ignRes(){
+  const src=$('#ignExtra').value;
+  if(src!==ignCache.src){let res=[];try{res=src.split(/[\n,]+/).map(s=>s.trim()).filter(Boolean).map(globRe);}catch{}ignCache={src,res};}
+  return ignCache.res;
+}
+function extraIgnored(p){
+  const rs=ignRes();if(!rs.length)return false;
+  const segs=p.split('/');
+  for(const r of rs){
+    if(r.slash){for(let i=1;i<=segs.length;i++)if(r.re.test(segs.slice(0,i).join('/')))return true;}
+    else{for(let i=0;i<segs.length;i++){if(r.dir&&i===segs.length-1)continue;if(r.re.test(segs[i]))return true;}}
+  }
+  return false;
+}
+
+/* ---------- secret guard ---------- */
+const SECRET_NAME=/(^|\/)(\.env(\.[^/]*)?|id_rsa|id_dsa|id_ecdsa|id_ed25519|[^/]*\.pem|[^/]*\.p12|[^/]*\.pfx|[^/]*\.jks|[^/]*\.keystore|credentials\.json|service[-_]?account[^/]*\.json|\.netrc|\.npmrc|\.pypirc)$/i;
+const SECRET_OK=/\.(example|sample|template|dist)$/i;
+const SECRET_RES=[[/ghp_[A-Za-z0-9]{30,}/,'GitHub token'],[/github_pat_[A-Za-z0-9_]{40,}/,'GitHub token'],[/AKIA[0-9A-Z]{16}/,'AWS access key'],[/-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY-----/,'private key'],[/xox[baprs]-[A-Za-z0-9-]{10,}/,'Slack token'],[/AIza[0-9A-Za-z_\-]{35}/,'Google API key'],[/sk-[A-Za-z0-9_\-]{40,}/,'secret API key']];
+const BINEXT=/\.(png|jpe?g|gif|webp|ico|pdf|zip|gz|tgz|7z|rar|woff2?|ttf|otf|mp[34]|mov|avi|wasm|bin|exe|dll|so)$/i;
+async function findSecrets(list){
+  const out=[];let read=0;
+  for(const f of list){
+    if(f.keepfile||(f.status!=='new'&&f.status!=='replace'))continue;
+    if(SECRET_NAME.test(f.path)&&!SECRET_OK.test(f.path)){out.push({path:f.path,why:'secret-looking file name'});continue;}
+    const b=f.e.blob;
+    if(BINEXT.test(f.path)||b.size>262144||read>30*1048576)continue;
+    read+=b.size;
+    let t='';try{t=await b.text();}catch{continue;}
+    for(const [re,why] of SECRET_RES){if(re.test(t)){out.push({path:f.path,why});break;}}
+  }
+  return out;
+}
+
+/* ---------- theme, rate chip, recent repos ---------- */
+function effDark(){const t=document.documentElement.dataset.theme;return t?t==='dark':!!(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);}
+function updThemeBtn(){$('#themeUse').setAttribute('href',effDark()?'#i-sun':'#i-moon');}
+$('#btnTheme').onclick=()=>{const t=effDark()?'light':'dark';document.documentElement.dataset.theme=t;store.set('mgp_theme',t);updThemeBtn();};
+function updRate(){if(!S.rate)return;const c=$('#chRate');c.textContent='API '+S.rate.rem.toLocaleString()+' / '+S.rate.lim.toLocaleString();c.classList.remove('hide');}
+function recents(){try{return JSON.parse(store.get('mgp_recent')||'[]').filter(x=>typeof x==='string').slice(0,6);}catch{return[];}}
+function addRecent(fn){const a=[fn,...recents().filter(x=>x.toLowerCase()!==fn.toLowerCase())].slice(0,6);store.set('mgp_recent',JSON.stringify(a));renderRecents();}
+function renderRecents(){$('#recent').innerHTML=recents().map(x=>`<button class="chip" type="button" data-r="${esc(x)}">${esc(x)}</button>`).join('');}
+$('#recent').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)$('#repoUrl').value=b.dataset.r;});
+$('#btnEye').onclick=()=>{const t=$('#token');t.type=t.type==='password'?'text':'password';};
+
 /* ---------- GitHub API (with rate-limit handling) ---------- */
 async function gh(path,opt={},attempt=0){
   const h={'Authorization':'Bearer '+S.token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
   if(opt.body)h['Content-Type']='application/json';
   const r=await fetch('https://api.github.com'+path,{...opt,headers:h});
   const sc=r.headers.get('x-oauth-scopes');if(sc!==null)S.scopes=sc;
+  const rem=r.headers.get('x-ratelimit-remaining'),lim=r.headers.get('x-ratelimit-limit');
+  if(rem!==null&&lim!==null&&!isNaN(+rem)){S.rate={rem:+rem,lim:+lim};updRate();}
   if(!r.ok){
     let m='';try{m=(await r.json()).message}catch{}
     if((r.status===429||(r.status===403&&/rate limit|abuse|secondary/i.test(m)))&&attempt<5){
@@ -206,32 +433,48 @@ function parseRepo(s){
 
 /* ---------- connect / load ---------- */
 async function connect(){
-  S.token=$('#token').value.trim();S.scopes=null;
+  S.token=$('#token').value.trim();S.scopes=null;S.connected=false;
   const pr=parseRepo($('#repoUrl').value);
-  $('#connWarn').textContent='';
+  $('#connWarn').textContent='';$('#initBox').classList.add('hide');
   if(!S.token||!pr){$('#connWarn').textContent='Enter both a token and a valid repository URL.';return;}
+  $('#btnConnect').disabled=true;
   try{
-    if($('#remember').checked){localStorage.setItem('gpm_token',S.token);sessionStorage.removeItem('gpm_token');}
-    else{sessionStorage.setItem('gpm_token',S.token);localStorage.removeItem('gpm_token');}
-    localStorage.setItem('gpm_repo',$('#repoUrl').value.trim());
+    if($('#remember').checked){store.set('mgp_token',S.token);sstore.del('mgp_token');}
+    else{sstore.set('mgp_token',S.token);store.del('mgp_token');}
+    store.set('mgp_repo',$('#repoUrl').value.trim());
     const [user,info]=await Promise.all([gh('/user'),gh(`/repos/${pr.owner}/${pr.repo}`)]);
     S.owner=info.owner.login;S.repo=info.name;S.prBase='';
-    $('#who').textContent='👤 '+user.login+' → '+info.full_name;$('#who').classList.remove('hide');
+    $('#chUser').textContent=user.login+' → '+info.full_name;$('#chUser').classList.remove('hide');
     if(info.permissions&&!info.permissions.push)$('#connWarn').textContent='⚠️ This token does not appear to have push permission on this repository. Uploads may fail.';
     const brs=await gh(`/repos/${S.owner}/${S.repo}/branches?per_page=100`);
     const sel=$('#branch');sel.innerHTML='';
     brs.forEach(b=>{const o=document.createElement('option');o.value=o.textContent=b.name;sel.appendChild(o);});
     const want=S.wantBranch&&brs.some(b=>b.name===S.wantBranch)?S.wantBranch:info.default_branch;
     S.branch=brs.some(b=>b.name===want)?want:(brs[0]&&brs[0].name)||'';
-    if(!S.branch){$('#connWarn').textContent='This repository is empty. Create an initial commit (for example a README) on GitHub first, then connect again.';return;}
-    sel.value=S.branch;
+    if(!S.branch){$('#initBox').classList.remove('hide');log('Repository is empty','w');return;}
+    sel.value=S.branch;S.connected=true;
     ['#cMain','#cUp','#cCommit'].forEach(x=>$(x).classList.remove('hide'));
     $('#brName').value=defaultBranchName();
+    addRecent(info.full_name);
     log('Connected: '+info.full_name+(S.scopes?` (token scopes: ${S.scopes})`:''),'g');
     await loadTree();
-  }catch(e){$('#connWarn').textContent='❌ '+e.message;log(e.message,'e');}
+  }catch(e){
+    let m='❌ '+e.message;
+    if(e.status===401)m+=' (the token is wrong, expired or revoked)';
+    else if(e.status===404)m+=' (repository not found, or this token has no access to it)';
+    $('#connWarn').textContent=m;log(e.message,'e');
+  }finally{$('#btnConnect').disabled=false;}
 }
-function defaultBranchName(){const d=new Date(),p=n=>String(n).padStart(2,'0');return `gitpush-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`;}
+async function initRepo(){
+  $('#btnInit').disabled=true;
+  try{
+    await gh(`/repos/${S.owner}/${S.repo}/contents/README.md`,{method:'PUT',body:JSON.stringify({message:'Initial commit',content:btoa('# '+S.repo+'\n')})});
+    log('Repository initialized with README.md','g');$('#initBox').classList.add('hide');
+    await connect();
+  }catch(e){log('Init failed: '+e.message,'e');$('#connWarn').textContent='❌ '+e.message;}
+  finally{$('#btnInit').disabled=false;}
+}
+function defaultBranchName(){const d=new Date(),p=n=>String(n).padStart(2,'0');return `mygpush-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`;}
 async function loadTree(){
   try{
     S.branch=$('#branch').value||S.branch;
@@ -241,9 +484,9 @@ async function loadTree(){
     const c=await gh(`/repos/${S.owner}/${S.repo}/git/commits/${ref.object.sha}`);
     const t=await gh(`/repos/${S.owner}/${S.repo}/git/trees/${c.tree.sha}?recursive=1`);
     if(t.truncated)$('#treeWarn').textContent='⚠️ The repository is very large and GitHub returned a truncated tree. Uploads still work, but replace/identical detection may be incomplete.';
-    S.existing=new Map();S.dirs=[];
+    S.existing=new Map();S.dirs=[];S.items=t.tree;
     t.tree.forEach(x=>{if(x.type==='blob')S.existing.set(x.path,{sha:x.sha,size:x.size||0,mode:x.mode});else if(x.type==='tree')S.dirs.push(x.path);});
-    renderTree(t.tree);
+    renderTree();
     renderPending();
     if(S.cur)renderReview();
     log(`Tree loaded: ${S.existing.size} files`,'g');
@@ -251,27 +494,40 @@ async function loadTree(){
 }
 
 /* ---------- tree ---------- */
-function renderTree(items){
-  const root={d:{},f:[]};
-  items.forEach(it=>{
-    const parts=it.path.split('/');let n=root;
-    const lim=it.type==='blob'?parts.length-1:parts.length;
-    for(let i=0;i<lim;i++){n=n.d[parts[i]]||(n.d[parts[i]]={d:{},f:[]});}
-    if(it.type==='blob')n.f.push({name:parts[parts.length-1],path:it.path,size:it.size||0});
-  });
-  const walk=(n,pre)=>{
-    let h='';
-    Object.keys(n.d).sort().forEach(k=>{
-      const p=pre?pre+'/'+k:k;
-      h+=`<details data-dir="${esc(p)}"><summary data-path="${esc(p)}"><span class="nm">📁 ${esc(k)}</span><button class="sm" data-act="target" data-path="${esc(p)}">📍</button><button class="sm" data-act="deldir" data-path="${esc(p)}">🗑</button></summary>${walk(n.d[k],p)}</details>`;
+const dirBtns=p=>ib('target',p,'pin','Use as destination')+ib('move',p,'move','Rename or move')+ib('deldir',p,'trash','Delete folder','danger');
+const fileBtns=p=>ib('edit',p,'edit','Edit text')+ib('move',p,'move','Rename or move')+ib('del',p,'trash','Delete file','danger');
+function renderTree(){
+  const q=($('#filter').value||'').trim().toLowerCase();
+  const items=S.items;
+  if(q){
+    const hits=items.filter(it=>(it.type==='blob'||it.type==='tree')&&it.path.toLowerCase().includes(q));
+    let h=hits.slice(0,200).map(it=>it.type==='tree'
+      ?`<div class="f"><span class="nm">${ic('folder')}${esc(it.path)}/</span>${dirBtns(it.path)}</div>`
+      :`<div class="f"><span class="nm">${ic('file')}${esc(it.path)}</span><span class="sz">${fmt(it.size||0)}</span>${fileBtns(it.path)}</div>`).join('');
+    if(hits.length>200)h+=`<div class="sz" style="padding:8px">... ${hits.length-200} more matches, type more to narrow down</div>`;
+    $('#tree').innerHTML=h||'<div class="sz" style="padding:8px">No matches</div>';
+  }else{
+    const root={d:{},f:[]};
+    items.forEach(it=>{
+      const parts=it.path.split('/');let n=root;
+      const lim=it.type==='blob'?parts.length-1:parts.length;
+      for(let i=0;i<lim;i++){n=n.d[parts[i]]||(n.d[parts[i]]={d:{},f:[]});}
+      if(it.type==='blob')n.f.push({name:parts[parts.length-1],path:it.path,size:it.size||0});
     });
-    n.f.sort((a,b)=>a.name.localeCompare(b.name)).forEach(f=>{
-      h+=`<div class="f"><span class="nm">📄 ${esc(f.name)}</span><span class="sz">${fmt(f.size)}</span><button class="sm" data-act="edit" data-path="${esc(f.path)}">✎</button><button class="sm" data-act="del" data-path="${esc(f.path)}">🗑</button></div>`;
-    });
-    return h;
-  };
-  $('#tree').innerHTML=walk(root,'')||'<span class="sz">(empty)</span>';
-  $('#dirs').innerHTML=S.dirs.sort().map(d=>`<option value="${esc(d)}">`).join('');
+    const walk=(n,pre)=>{
+      let h='';
+      Object.keys(n.d).sort().forEach(k=>{
+        const p=pre?pre+'/'+k:k;
+        h+=`<details data-dir="${esc(p)}"><summary data-path="${esc(p)}"><span class="nm">${ic('folder')}${esc(k)}</span>${dirBtns(p)}</summary>${walk(n.d[k],p)}</details>`;
+      });
+      n.f.sort((a,b)=>a.name.localeCompare(b.name)).forEach(f=>{
+        h+=`<div class="f"><span class="nm">${ic('file')}${esc(f.name)}</span><span class="sz">${fmt(f.size)}</span>${fileBtns(f.path)}</div>`;
+      });
+      return h;
+    };
+    $('#tree').innerHTML=walk(root,'')||'<div class="sz" style="padding:8px">(empty)</div>';
+  }
+  $('#dirs').innerHTML=S.dirs.slice().sort().map(d=>`<option value="${esc(d)}">`).join('');
   markTarget();
 }
 function markTarget(){
@@ -284,6 +540,7 @@ $('#tree').addEventListener('click',e=>{
   const p=b.dataset.path,a=b.dataset.act;
   if(a==='target'){$('#target').value=p;markTarget();log('Default destination: /'+p);}
   else if(a==='edit')openEdit(p);
+  else if(a==='move')askMove(p);
   else if(a==='del'){stageDelete(p);}
   else if(a==='deldir'){
     if(!confirm(`Stage deletion of folder "${p}" and everything inside it?`))return;
@@ -292,6 +549,7 @@ $('#tree').addEventListener('click',e=>{
   }
 });
 $('#target').addEventListener('input',markTarget);
+$('#filter').addEventListener('input',renderTree);
 $('#btnRoot').onclick=()=>{$('#target').value='';markTarget();};
 $('#btnExpand').onclick=()=>document.querySelectorAll('#tree details').forEach(d=>d.open=true);
 $('#btnCollapse').onclick=()=>document.querySelectorAll('#tree details').forEach(d=>d.open=false);
@@ -332,20 +590,39 @@ function stageDelete(path,silent){
   if(S.existing.has(path))S.staged.set(path,{kind:'delete'});else S.staged.delete(path);
   if(!silent)renderPending();
 }
+function kindTag(p,it){
+  if(it.kind==='delete')return it.moved?['t-mv','moved out']:['t-del','delete'];
+  if(it.kind==='ref')return ['t-mv','moved'];
+  return S.existing.has(p)?['t-rep','replace']:['t-new','new'];
+}
+function markFor(p,v){
+  if(v.kind==='delete')return v.moved?'↦ moved out':'🗑 deleted';
+  if(v.kind==='ref')return '↦ moved from '+v.from;
+  return S.existing.has(p)?'✎ updated':'✚ added';
+}
+function autoMsg(){
+  let a=0,u=0,d=0,m=0;
+  S.staged.forEach((v,p)=>{if(v.kind==='delete'){if(!v.moved)d++;}else if(v.kind==='ref')m++;else if(S.existing.has(p))u++;else a++;});
+  const parts=[];if(a)parts.push('add '+a);if(u)parts.push('update '+u);if(m)parts.push('move '+m);if(d)parts.push('remove '+d);
+  if(!parts.length)return 'Update via MyG-Push';
+  const s=parts.join(', ');return s.charAt(0).toUpperCase()+s.slice(1)+' file'+((a+u+m+d)===1?'':'s')+' via MyG-Push';
+}
 function renderPending(){
   const el=$('#pending');$('#pCount').textContent=S.staged.size;
   let total=0;S.staged.forEach(it=>{if(it.kind==='file')total+=it.blob.size;else if(it.kind==='text')total+=it.text.length;});
   $('#pSize').textContent=S.staged.size?fmt(total)+' to upload':'';
-  if(!S.staged.size){el.innerHTML='<div class="sz">Nothing staged yet.</div>';$('#wfWarn').textContent='';return;}
+  $('#bar').classList.toggle('hide',!(S.connected&&S.staged.size>0));
+  $('#barTxt').textContent=S.staged.size+' change'+(S.staged.size===1?'':'s')+' staged';
+  $('#barSub').textContent=S.staged.size?fmt(total)+' to upload':'';
+  if(!S.msgDirty)$('#msg').value=autoMsg();
+  if(!S.staged.size){el.innerHTML='<div class="sz" style="padding:6px 0">Nothing staged yet. Add a ZIP, folder or files above.</div>';$('#wfWarn').textContent='';return;}
   const rows=[...S.staged.entries()].sort((a,b)=>a[0].localeCompare(b[0]));
   let h='';
   rows.slice(0,300).forEach(([p,it])=>{
-    const ex=S.existing.has(p);let b,cls;
-    if(it.kind==='delete'){b='🗑 delete';cls='b-del';}
-    else if(ex){b='✎ replace';cls='b-rep';}
-    else{b='＋ new';cls='b-new';}
+    const [cls,txt]=kindTag(p,it);
     const sz=it.kind==='file'?fmt(it.blob.size):it.kind==='text'?fmt(new Blob([it.text]).size):'';
-    h+=`<div class="pend"><span class="${cls}">${b}</span><span class="p">${esc(p)}</span><span class="sz">${sz}</span><button class="sm" data-rm="${esc(p)}">✖</button></div>`;
+    const canDiff=(it.kind==='file'||it.kind==='text')&&S.existing.has(p);
+    h+=`<div class="pend">${tag(cls,txt)}<span class="p">${esc(p)}${it.kind==='ref'?`<small>from ${esc(it.from)}</small>`:''}</span><span class="sz">${sz}</span>${canDiff?`<button class="ib" data-diff="${esc(p)}" aria-label="Show changes" title="Show changes">${ic('diff')}</button>`:''}<button class="ib" data-rm="${esc(p)}" aria-label="Unstage" title="Unstage">${ic('x')}</button></div>`;
   });
   if(rows.length>300)h+=`<div class="sz" style="padding:6px 0">... and ${rows.length-300} more</div>`;
   el.innerHTML=h;
@@ -357,8 +634,98 @@ function renderPending(){
   }
   $('#wfWarn').textContent=w;
 }
-$('#pending').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){S.staged.delete(b.dataset.rm);renderPending();}});
-$('#btnClear').onclick=()=>{S.staged.clear();renderPending();};
+$('#pending').addEventListener('click',e=>{
+  const r=e.target.closest('[data-rm]');if(r){S.staged.delete(r.dataset.rm);renderPending();return;}
+  const d=e.target.closest('[data-diff]');if(d)showDiff(d.dataset.diff);
+});
+$('#btnClear').onclick=()=>{S.staged.clear();S.msgDirty=false;renderPending();};
+$('#msg').addEventListener('input',()=>{S.msgDirty=true;});
+$('#barGo').onclick=()=>$('#cCommit').scrollIntoView({behavior:'smooth'});
+
+/* ---------- move / rename / new folder (no re-upload needed) ---------- */
+function askMove(p){
+  const isFile=S.existing.has(p);
+  const ans=prompt(`${isFile?'File':'Folder'} new path (rename or move):`,p);
+  if(ans===null)return;
+  const np=cleanPath(ans);
+  if(!np||np===p)return;
+  stageMove(p,np,isFile);
+}
+function stageMove(p,np,isFile){
+  const pairs=[];
+  if(isFile)pairs.push([p,np]);
+  else{
+    if(np.startsWith(p+'/')){log('A folder cannot be moved into itself','e');return;}
+    S.existing.forEach((_,k)=>{if(k.startsWith(p+'/'))pairs.push([k,np+k.slice(p.length)]);});
+  }
+  if(!pairs.length){log('Nothing to move','w');return;}
+  if(pairs.some(([f])=>{const s=S.staged.get(f);return s&&s.kind!=='delete';})){log('Unstage the pending change on that path first, then move it','w');return;}
+  const clash=pairs.filter(([,t])=>S.existing.has(t)).length;
+  if(clash&&!confirm(`${clash} existing file(s) at the destination will be overwritten. Continue?`))return;
+  for(const [from,to] of pairs){
+    const ex=S.existing.get(from);
+    S.staged.set(to,{kind:'ref',treeSha:ex.sha,mode:ex.mode,from});
+    S.staged.set(from,{kind:'delete',moved:true});
+  }
+  renderPending();log(`Staged move: ${p} → ${np} (${pairs.length} file${pairs.length===1?'':'s'})`,'g');
+}
+$('#btnNewDir').onclick=()=>{
+  const ans=prompt('New folder path (Git keeps the folder by adding a .gitkeep file):',joinPath($('#target').value,'new-folder'));
+  if(ans===null)return;
+  const p=cleanPath(ans);if(!p)return;
+  if(stage(p+'/.gitkeep',{kind:'text',text:''})){renderPending();log('Staged new folder: '+p,'g');}
+};
+
+/* ---------- diff viewer (before you push) ---------- */
+function lineDiff(a,b){
+  let s=0;while(s<a.length&&s<b.length&&a[s]===b[s])s++;
+  let ea=a.length,eb=b.length;while(ea>s&&eb>s&&a[ea-1]===b[eb-1]){ea--;eb--;}
+  const A=a.slice(s,ea),B=b.slice(s,eb),n=A.length,m=B.length;
+  if(n*m>4000000)return null;
+  const W=m+1,T=new Uint16Array((n+1)*W);
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)T[i*W+j]=A[i]===B[j]?T[(i+1)*W+j+1]+1:Math.max(T[(i+1)*W+j],T[i*W+j+1]);
+  const out=[];for(let i=0;i<s;i++)out.push([' ',a[i]]);
+  let i=0,j=0;
+  while(i<n&&j<m){if(A[i]===B[j]){out.push([' ',A[i]]);i++;j++;}else if(T[(i+1)*W+j]>=T[i*W+j+1])out.push(['-',A[i++]]);else out.push(['+',B[j++]]);}
+  while(i<n)out.push(['-',A[i++]]);while(j<m)out.push(['+',B[j++]]);
+  for(let k=ea;k<a.length;k++)out.push([' ',a[k]]);
+  return out;
+}
+function renderDiff(ops){
+  const keep=new Array(ops.length).fill(false);
+  ops.forEach((o,i)=>{if(o[0]!==' ')for(let k=Math.max(0,i-3);k<=Math.min(ops.length-1,i+3);k++)keep[k]=true;});
+  let html='',gap=false,lines=0,adds=0,dels=0;
+  ops.forEach((o,i)=>{
+    if(o[0]==='+')adds++;if(o[0]==='-')dels++;
+    if(!keep[i]){if(!gap){html+='<div class="dl gap">⋯</div>';gap=true;}return;}
+    gap=false;if(lines++>800)return;
+    html+=`<div class="dl ${o[0]==='+'?'add':o[0]==='-'?'del':''}">${esc(o[0]+' '+o[1])}</div>`;
+  });
+  if(lines>800)html+='<div class="dl gap">... output truncated</div>';
+  return {html,adds,dels};
+}
+async function showDiff(path){
+  const it=S.staged.get(path),ex=S.existing.get(path);
+  if(!it||!ex)return;
+  const box=$('#diffOut');
+  $('#cDiff').classList.remove('hide');$('#dfTitle').textContent='Changes in '+path;box.textContent='Loading...';
+  $('#cDiff').scrollIntoView({behavior:'smooth'});
+  try{
+    const newSize=it.kind==='text'?new Blob([it.text]).size:it.blob.size;
+    if(ex.size>300000||newSize>300000){box.textContent=`Too large to compare here (${fmt(ex.size)} → ${fmt(newSize)}).`;return;}
+    const b=await gh(`/repos/${S.owner}/${S.repo}/git/blobs/${ex.sha}`);
+    const u=Uint8Array.from(atob(b.content.replace(/\n/g,'')),c=>c.charCodeAt(0));
+    if(u.includes(0)){box.textContent=`Binary file (${fmt(ex.size)} → ${fmt(newSize)}).`;return;}
+    const oldT=new TextDecoder().decode(u);
+    const newT=it.kind==='text'?it.text:await it.blob.text();
+    if(newT.includes('\u0000')){box.textContent=`Binary file (${fmt(ex.size)} → ${fmt(newSize)}).`;return;}
+    const ops=lineDiff(oldT.split(/\r?\n/),newT.split(/\r?\n/));
+    if(!ops){box.textContent='Too many differences to display here.';return;}
+    const r=renderDiff(ops);
+    box.innerHTML=r.adds||r.dels?`<div class="dl gap" style="text-align:left"><b>+${r.adds} added, −${r.dels} removed</b></div>`+r.html:'<div class="dl gap">No line changes. The files differ only in line endings or a final newline.</div>';
+  }catch(e){box.textContent='Could not load the comparison: '+e.message;}
+}
+$('#dfClose').onclick=()=>$('#cDiff').classList.add('hide');
 
 /* ---------- git blob hash (to skip identical files) ---------- */
 const canHash=()=>!!(window.crypto&&crypto.subtle);
@@ -433,19 +800,22 @@ function computeFinal(imp){
   const base=cleanPath(imp.base),n=imp.strip,nm=$('#skipNM').checked;
   const gm=new Map();
   const G=(key,loose)=>{let g=gm.get(key);if(!g){g={key,loose,files:[],keeps:[]};gm.set(key,g);}return g;};
+  const stats={new:0,replace:0,same:0,skip:0,off:0,ign:0};
   for(const e of imp.entries){
     const rest=e.rel.split('/').slice(n);if(!rest.length)continue;
-    if(nm&&NM.test(rest.join('/')))continue;
+    const rp=rest.join('/');
+    if((nm&&NM.test(rp))||extraIgnored(rp)){stats.ign++;continue;}
     const loose=rest.length===1,g=G(loose?'':rest[0],loose);
     g.files.push({e,rest:loose?rest[0]:rest.slice(1).join('/')});
   }
   for(const d of imp.dirs){
     const rest=d.split('/').slice(n);if(!rest.length)continue;
-    if(nm&&NM.test(rest.join('/')))continue;
+    const rp=rest.join('/');
+    if((nm&&NM.test(rp))||extraIgnored(rp))continue;
     G(rest[0],false).keeps.push(rest.slice(1).join('/'));
   }
   const groups=[...gm.values()].sort((a,b)=>(a.loose-b.loose)||a.key.localeCompare(b.key));
-  const list=[],stats={new:0,replace:0,same:0,skip:0,off:0};
+  const list=[];
   for(const g of groups){
     g.def=g.loose?base:joinPath(base,g.key);
     g.dest=imp.dest.has(g.key)?imp.dest.get(g.key):g.def;
@@ -466,8 +836,8 @@ function computeFinal(imp){
 }
 
 /* ---------- imports: review UI ---------- */
-const STATUS_TXT={new:'✚ new',replace:'✎ replace',same:'= identical',skip:'⤼ kept existing',off:'excluded'};
-const STATUS_CLS={new:'b-new',replace:'b-rep',same:'b-same',skip:'b-same',off:'b-same'};
+const STATUS_TXT={new:'new',replace:'replace',same:'identical',skip:'kept existing',off:'excluded'};
+const STATUS_CLS={new:'t-new',replace:'t-rep',same:'t-mu',skip:'t-mu',off:'t-mu'};
 function renderReview(){
   const imp=S.cur;
   if(!imp){$('#cReview').classList.add('hide');return;}
@@ -475,7 +845,7 @@ function renderReview(){
   $('#rvTitle').textContent='Review import: '+imp.label;
   $('#rvHint').textContent=imp.hint;
   $('#rvBase').value=imp.base;
-  $('#rvStrip').textContent=imp.strip+' of '+imp.maxStrip+' possible';
+  $('#rvStrip').textContent=imp.strip+' of '+imp.maxStrip;
   $('#rvPolicy').value=imp.policy;$('#rvKeep').checked=imp.keep;$('#rvSh').checked=imp.sh;
   $('#rvKeepWrap').classList.toggle('hide',!imp.dirs.length);
   $('#rvMinus').disabled=imp.strip<=0;$('#rvPlus').disabled=imp.strip>=imp.maxStrip;
@@ -483,15 +853,15 @@ function renderReview(){
   $('#rvQueue').textContent=S.queue.length?`${S.queue.length} more import(s) waiting`:'';
   const P=computeFinal(imp);
   $('#revGroups').innerHTML=P.groups.map(g=>{
-    const label=g.loose?`Loose files (${g.files.length})`:`📁 ${g.key}/  (${g.files.length} files${g.keeps.length?', '+g.keeps.length+' empty folder(s)':''})`;
-    const files=g.files.slice(0,200).map(f=>`<label class="chk"><input type="checkbox" data-f="${esc(f.e.rel)}" ${f.on?'checked':''}><span>${esc(f.rest)} <span class="sz">${fmt(f.e.blob.size)}</span> <span class="${STATUS_CLS[f.status]||''}">${STATUS_TXT[f.status]||''}</span></span></label>`).join('')+(g.files.length>200?`<div class="sz">... ${g.files.length-200} more files in this group</div>`:'');
-    return `<div class="grp"><label class="chk" style="margin-top:0"><input type="checkbox" data-g="${esc(g.key)}" ${g.on?'checked':''}><b>${esc(label)}</b></label>
-    <label>${g.loose?'These files go into this folder':'This folder goes to (edit to move or rename it)'}</label>
-    <input type="text" list="dirs" data-gd="${esc(g.key)}" value="${esc(g.dest)}" placeholder="(repo root)" autocapitalize="off" spellcheck="false">
+    const label=g.loose?`Loose files (${g.files.length})`:`${g.key}/  (${g.files.length} files${g.keeps.length?', '+g.keeps.length+' empty folder(s)':''})`;
+    const files=g.files.slice(0,200).map(f=>`<label class="chk"><input type="checkbox" data-f="${esc(f.e.rel)}" ${f.on?'checked':''}><span>${esc(f.rest)} <span class="sz">${fmt(f.e.blob.size)}</span> ${tag(STATUS_CLS[f.status]||'t-mu',STATUS_TXT[f.status]||'')}</span></label>`).join('')+(g.files.length>200?`<div class="sz">... ${g.files.length-200} more files in this group</div>`:'');
+    return `<div class="grp"><label class="chk"><input type="checkbox" data-g="${esc(g.key)}" ${g.on?'checked':''}><b style="color:var(--tx)">${g.loose?'':ic('folder','sm')+' '}${esc(label)}</b></label>
+    <label class="l">${g.loose?'These files go into this folder':'This folder goes to (edit to move or rename it)'}</label>
+    <input type="text" list="dirs" data-gd="${esc(g.key)}" value="${esc(g.dest)}" placeholder="(repo root)" autocapitalize="off" autocorrect="off" spellcheck="false">
     ${g.files.length?`<details><summary>Choose individual files (${g.files.length})</summary>${files}</details>`:''}</div>`;
   }).join('')||'<div class="sz">Nothing to import with the current settings.</div>';
   const st=P.stats,tot=st.new+st.replace+st.same+st.skip;
-  $('#rvStats').textContent=`${tot} item(s): ✚ ${st.new} new · ✎ ${st.replace} replace · = ${st.same} identical (skipped) · ⤼ ${st.skip} kept existing · ${st.off} excluded`;
+  $('#rvStats').textContent=`${tot} item(s): ${st.new} new · ${st.replace} replace · ${st.same} identical (skipped) · ${st.skip} kept existing · ${st.off} excluded · ${st.ign} ignored`;
   const marks={new:'✚',replace:'✎ replaces existing',same:'= identical, skipped',skip:'⤼ exists, skipped'};
   $('#rvPreview').textContent=P.list.length?treeText(P.list.map(f=>({path:f.path,mark:marks[f.status]})),S.repo||'repo'):'(nothing)';
   hashCandidates(P).then(c=>{if(c&&S.cur===imp)renderReview();});
@@ -503,6 +873,7 @@ $('#rvPolicy').onchange=e=>{if(S.cur){S.cur.policy=e.target.value;renderReview()
 $('#rvKeep').onchange=e=>{if(S.cur){S.cur.keep=e.target.checked;renderReview();}};
 $('#rvSh').onchange=e=>{if(S.cur)S.cur.sh=e.target.checked;};
 $('#skipNM').onchange=()=>renderReview();
+$('#ignExtra').addEventListener('change',()=>{store.set('mgp_ign',$('#ignExtra').value);if(S.cur)renderReview();});
 $('#revGroups').addEventListener('change',e=>{
   const i=S.cur,t=e.target;if(!i)return;
   if('g' in t.dataset){t.checked?i.groupOff.delete(t.dataset.g):i.groupOff.add(t.dataset.g);}
@@ -516,6 +887,11 @@ $('#rvApply').onclick=async()=>{
   $('#rvApply').disabled=true;
   try{
     let P=computeFinal(imp);await hashCandidates(P);P=computeFinal(imp);
+    const sec=await findSecrets(P.list);
+    if(sec.length){
+      const msg='Possible secrets found:\n'+sec.slice(0,8).map(s=>'• '+s.path+' ('+s.why+')').join('\n')+(sec.length>8?'\n... and '+(sec.length-8)+' more':'')+'\n\nAnyone who can see this repository could read them. Stage anyway?';
+      if(!confirm(msg)){log('Not staged: '+sec.length+' file(s) look like secrets. Untick them (or add an ignore pattern) and try again.','w');return;}
+    }
     let n=0;
     for(const f of P.list){
       if(f.status!=='new'&&f.status!=='replace')continue;
@@ -534,8 +910,8 @@ $('#rvApply').onclick=async()=>{
 $('#fZip').onchange=async e=>{const fs=[...e.target.files];e.target.value='';for(const f of fs)await importZip(f);};
 $('#fFolder').onchange=e=>{
   const fs=[...e.target.files];e.target.value='';
-  if(!fs.length){log('The folder picker returned no files. If it only let you choose single files, your browser or OS is too old for folder upload (see README). You can use the ZIP button instead.','w');return;}
-  if(fs.every(f=>!f.webkitRelativePath)){log('This browser returned files without folder paths, so the structure would be lost. Nothing was imported. Use the alt picker, a newer browser, or the ZIP button.','e');return;}
+  if(!fs.length){log('The folder picker returned no files. If it only let you choose single files, your browser or OS is too old for folder upload (see Device check). Use the ZIP tile instead.','w');return;}
+  if(fs.every(f=>!f.webkitRelativePath)){log('This browser returned files without folder paths, so the structure would be lost. Nothing was imported. Use the alternative picker, a newer browser, or the ZIP tile.','e');return;}
   newImport({label:(fs[0].webkitRelativePath||'').split('/')[0]||'folder',kind:'folder',entries:fs.map(f=>mkEntry(f.webkitRelativePath||f.name,f))});
 };
 $('#fFiles').onchange=async e=>{
@@ -563,7 +939,7 @@ $('#btnDirModern').onclick=async()=>{
     log('Reading folder: '+dir.name+' ...');
     await walk(dir,dir.name+'/');
     newImport({label:dir.name,kind:'folder',entries,dirs});
-  }catch(e){if(e.name!=='AbortError')log('Alt picker error: '+e.message,'e');}
+  }catch(e){if(e.name!=='AbortError')log('Alternative picker error: '+e.message,'e');}
 };
 const drop=$('#drop');
 ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over');}));
@@ -590,19 +966,6 @@ drop.addEventListener('drop',async e=>{
     newImport({label:topDirs.length===1&&tops.length===1?topDirs[0].name:'dropped items',kind:topDirs.length===1&&tops.length===1?'folder':'files',entries,dirs});
   }
 });
-
-/* capability note */
-(function(){
-  const ua=navigator.userAgent;
-  const hasProp='webkitdirectory' in document.createElement('input');
-  const ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  let t='Folder picker: '+(hasProp?'your browser exposes the folder-upload attribute.':'your browser does NOT expose the folder-upload attribute; use the ZIP button.');
-  if(ios)t+=' On iPhone/iPad, folder upload needs iOS/iPadOS 18.4 or newer.';
-  if(/Android/.test(ua)&&/Firefox/.test(ua))t+=' Firefox for Android may return files without folder paths; the app will tell you if so.';
-  if(/SamsungBrowser/.test(ua))t+=' Samsung Internet has not been reported to support folder upload; Chrome for Android is recommended.';
-  t+=' After picking a folder, check the review list: some pickers hide dot-folders such as .github. ZIP always includes them.';
-  $('#capNote').textContent=t;
-})();
 
 /* ---------- ZIP reader (stored + deflate, unix permissions, empty dirs) ---------- */
 async function readZip(file){
@@ -655,6 +1018,7 @@ async function openEdit(path){
     if(st&&st.kind==='text'){$('#edText').value=st.text;}
     else{
       const ex=S.existing.get(path);
+      if(!ex){log('That file is not in the repository yet','w');$('#cEdit').classList.add('hide');return;}
       if(ex.size>1048576){log('Files over 1 MB do not open in the editor','w');$('#cEdit').classList.add('hide');return;}
       try{
         const b=await gh(`/repos/${S.owner}/${S.repo}/git/blobs/${ex.sha}`);
@@ -677,6 +1041,7 @@ $('#edSave').onclick=()=>{
 
 /* ---------- commit (batched, resumable) ---------- */
 function modeFor(path,it){
+  if(it.mode)return it.mode;
   if(it.exec===true)return '100755';
   if(it.exec===false)return '100644';
   const ex=S.existing.get(path);return ex&&ex.mode==='100755'?'100755':'100644';
@@ -713,7 +1078,7 @@ async function commit(){
   if(S.busy)return;
   if(!S.staged.size){log('Nothing is staged','w');return;}
   const entries=[...S.staged.entries()].sort((a,b)=>a[0].localeCompare(b[0]));
-  const dels=entries.filter(([,v])=>v.kind==='delete').length;
+  const dels=entries.filter(([,v])=>v.kind==='delete'&&!v.moved).length;
   if(dels&&!confirm(`${dels} file(s) will be deleted from the repository. Continue?`))return;
   const hasWf=entries.some(([p,v])=>v.kind!=='delete'&&WF.test(p));
   if(hasWf&&S.scopes&&!/(^|[\s,])workflow($|[\s,])/.test(S.scopes)&&!confirm('Your classic token has no "workflow" scope, so GitHub will almost certainly reject files under .github/workflows/. Try anyway?'))return;
@@ -722,14 +1087,15 @@ async function commit(){
   const size=Math.max(0,parseInt($('#batch').value,10)||0);
   const chunks=[];
   if(size>0)for(let i=0;i<entries.length;i+=size)chunks.push(entries.slice(i,i+size));else chunks.push(entries);
-  const summary=entries.map(([p,v])=>({path:p,mark:v.kind==='delete'?'🗑 deleted':(S.existing.has(p)?'✎ updated':'✚ added')}));
-  const total=entries.length;let done=0;
-  S.busy=true;$('#btnCommit').disabled=true;$('#result').classList.add('hide');
+  const summary=entries.map(([p,v])=>({path:p,mark:markFor(p,v)}));
+  const total=entries.length;let done=0,stopped=false,startHead='';
+  S.busy=true;S.stop=false;S.lastPush=null;
+  $('#btnCommit').disabled=true;$('#btnStop').classList.remove('hide');$('#result').classList.add('hide');
   const prog=$('#prog');prog.classList.remove('hide');prog.max=total;prog.value=0;
   const o=S.owner,r=S.repo;
   try{
     const ref=await gh(`/repos/${o}/${r}/git/ref/heads/${encRef(S.branch)}`);
-    let parent=ref.object.sha;
+    let parent=ref.object.sha;startHead=parent;
     if(nb){
       await gh(`/repos/${o}/${r}/git/refs`,{method:'POST',body:JSON.stringify({ref:'refs/heads/'+nbName,sha:parent})});
       log('Created branch '+nbName,'g');
@@ -742,18 +1108,24 @@ async function commit(){
       const batch=chunks[k],tag=`Commit ${k+1}/${chunks.length}`;
       const tree=await buildTree(batch,tag);
       const nt=await gh(`/repos/${o}/${r}/git/trees`,{method:'POST',body:JSON.stringify({base_tree:parentTree,tree})});
-      const base=$('#msg').value||'Update via GitPush Mobile';
+      const base=$('#msg').value||'Update via MyG-Push';
       const nc=await gh(`/repos/${o}/${r}/git/commits`,{method:'POST',body:JSON.stringify({message:chunks.length>1?`${base} (part ${k+1}/${chunks.length})`:base,tree:nt.sha,parents:[parent]})});
       await gh(`/repos/${o}/${r}/git/refs/heads/${encRef(S.branch)}`,{method:'PATCH',body:JSON.stringify({sha:nc.sha})});
       parent=nc.sha;parentTree=nt.sha;
       batch.forEach(([p])=>S.staged.delete(p));
       done+=batch.length;prog.value=done;renderPending();
       log(`✅ ${tag} pushed (${nc.sha.slice(0,7)}) to ${S.branch}: ${done}/${total} files`,'g');
+      if(S.stop&&k<chunks.length-1){stopped=true;break;}
     }
-    let html=`<b>Done.</b> ${total} change(s) pushed to <code>${esc(S.branch)}</code> in ${chunks.length} commit(s).`;
+    S.lastPush={branch:S.branch,before:startHead,after:parent,files:done};
+    let html=stopped
+      ?`<b>Stopped.</b> ${done} of ${total} change(s) are on <code>${esc(S.branch)}</code>. The rest are still staged; press Commit again to continue.`
+      :`<b>Done.</b> ${total} change(s) pushed to <code>${esc(S.branch)}</code> in ${chunks.length} commit(s).`;
     if(S.prBase){const u=`https://github.com/${encodeURIComponent(o)}/${encodeURIComponent(r)}/compare/${encodeURIComponent(S.prBase)}...${encodeURIComponent(S.branch)}?expand=1`;html+=` <a href="${esc(u)}" target="_blank" rel="noopener noreferrer">Open a pull request into ${esc(S.prBase)}</a>.`;}
-    html+=`<pre>${esc(treeText(summary,r))}</pre>`;
+    html+=`<div class="row" style="margin:10px 0 0"><button id="btnUndo" class="danger">${ic('undo','sm')}Undo this push</button></div>`;
+    html+=`<pre>${esc(treeText(summary.slice(0,done),r))}</pre>`;
     $('#result').innerHTML=html;$('#result').classList.remove('hide');
+    S.msgDirty=false;
     await loadTree();
   }catch(e){
     log('❌ Push stopped: '+e.message,'e');
@@ -761,24 +1133,91 @@ async function commit(){
     if(/workflow/i.test(e.message)||(hasWf&&/(403|404|422)/.test(e.message)))log('Hint: pushing files under .github/workflows/ needs the "workflow" scope (classic token) or "Workflows: Read and write" (fine-grained token).','w');
     if(/protected|pull request|status check/i.test(e.message))log('Hint: this branch looks protected. Choose "A new branch" under Push to, then open a pull request.','w');
     else if(/403|404/.test(e.message))log('Check that the token has Contents: Read and write on this repository, and that the organization has approved it.','w');
-  }finally{S.busy=false;$('#btnCommit').disabled=false;setTimeout(()=>prog.classList.add('hide'),1500);}
+  }finally{S.busy=false;$('#btnCommit').disabled=false;$('#btnStop').classList.add('hide');setTimeout(()=>prog.classList.add('hide'),1500);}
 }
+async function undoPush(){
+  const lp=S.lastPush;if(!lp||S.busy)return;
+  S.busy=true;
+  try{
+    const cur=await gh(`/repos/${S.owner}/${S.repo}/git/ref/heads/${encRef(lp.branch)}`);
+    if(cur.object.sha!==lp.after){log(`Cannot undo: "${lp.branch}" has new commits since your push.`,'e');return;}
+    if(!confirm(`Reset "${lp.branch}" to the state before your push? ${lp.files} pushed change(s) will leave the branch.`))return;
+    await gh(`/repos/${S.owner}/${S.repo}/git/refs/heads/${encRef(lp.branch)}`,{method:'PATCH',body:JSON.stringify({sha:lp.before,force:true})});
+    log(`↩ Undone: "${lp.branch}" is back at ${lp.before.slice(0,7)}`,'g');
+    S.lastPush=null;$('#result').classList.add('hide');
+    await loadTree();
+  }catch(e){log('Undo failed: '+e.message,'e');}
+  finally{S.busy=false;}
+}
+$('#result').addEventListener('click',e=>{if(e.target.closest('#btnUndo'))undoPush();});
+$('#btnStop').onclick=()=>{S.stop=true;log('Will stop after the current batch...','w');};
 $('#brMode').onchange=e=>{$('#brNewWrap').classList.toggle('hide',e.target.value!=='new');if(e.target.value==='new'&&!$('#brName').value)$('#brName').value=defaultBranchName();};
 $('#btnCommit').onclick=commit;
 $('#btnConnect').onclick=connect;
+$('#btnInit').onclick=initRepo;
 $('#btnReload').onclick=loadTree;
 $('#branch').onchange=()=>{S.prBase='';loadTree();};
+['#token','#repoUrl'].forEach(s=>$(s).addEventListener('keydown',e=>{if(e.key==='Enter')connect();}));
+
+/* ---------- copy helpers ---------- */
+async function copyText(t,okMsg){
+  try{await navigator.clipboard.writeText(t);}
+  catch{const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');}catch{}a.remove();}
+  log(okMsg,'g');
+}
+$('#btnCopyLog').onclick=()=>copyText([...$('#log').children].map(d=>d.textContent).reverse().join('\n'),'Log copied');
+
+/* ---------- device check ---------- */
+let compatText='';
+async function runCompat(){
+  const rows=[];
+  const add=(name,ok,detail,level)=>rows.push({name,level:level||(ok?'ok':'bad'),detail:detail||''});
+  add('Secure context (HTTPS)',window.isSecureContext!==false,window.isSecureContext===false?'Open the page from https:// (GitHub Pages) so identical-file detection works':'',window.isSecureContext===false?'warn':'ok');
+  const dirOk='webkitdirectory' in document.createElement('input');
+  add('Folder picker',dirOk,dirOk?'':'Use the ZIP tile instead',dirOk?'ok':'warn');
+  add('Alternative folder picker',typeof window.showDirectoryPicker==='function','Optional; only some desktop browsers and Chrome on Android have it',typeof window.showDirectoryPicker==='function'?'ok':'info');
+  let zr=[false,'DecompressionStream is missing; update your browser'];
+  if(typeof DecompressionStream!=='undefined'){
+    try{const raw=new Uint8Array([0xcb,0x48,0xcd,0xc9,0xc9,0x07,0x00]);const t=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();zr=[t==='hello',t==='hello'?'':'unexpected result'];}
+    catch(e){zr=[false,e.message];}
+  }
+  add('Unzip in the browser',zr[0],zr[0]?'':zr[1]);
+  add('SHA-1 hashing (skip identical files)',canHash(),canHash()?'':'Without it every changed-looking file is re-uploaded',canHash()?'ok':'warn');
+  let ls=false;try{localStorage.setItem('mgp_t','1');localStorage.removeItem('mgp_t');ls=true;}catch{}
+  add('Browser storage (remember repos)',ls,ls?'':'Recent repos and theme will not be remembered',ls?'ok':'warn');
+  const dnd=typeof DataTransferItem!=='undefined'&&'webkitGetAsEntry' in DataTransferItem.prototype;
+  add('Drag and drop folders',dnd,'Desktop only; not needed on phones',dnd?'ok':'info');
+  add('Clipboard copy',!!(navigator.clipboard&&navigator.clipboard.writeText),'',navigator.clipboard&&navigator.clipboard.writeText?'ok':'info');
+  const lab={ok:'OK',bad:'FAIL',warn:'WARN',info:'n/a'},cls={ok:'t-new',bad:'t-del',warn:'t-rep',info:'t-mu'};
+  $('#compat').innerHTML=rows.map(r=>`<div class="crow">${tag(cls[r.level],lab[r.level])}<span>${esc(r.name)}</span><span class="d">${esc(r.detail)}</span></div>`).join('')+`<div class="crow"><span class="d">${esc(navigator.userAgent)}</span></div>`;
+  compatText=`MyG-Push ${VERSION} device check\n${navigator.userAgent}\n`+rows.map(r=>`[${lab[r.level]}] ${r.name}${r.detail?' - '+r.detail:''}`).join('\n');
+  const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  let t=dirOk?'Folder picker is available in this browser.':'This browser has no folder picker; use the ZIP tile.';
+  if(ios)t+=' On iPhone and iPad, folder upload needs iOS or iPadOS 18.4 or newer; ZIP works on older versions too.';
+  if(/Android/.test(ua)&&/Firefox/.test(ua))t+=' Firefox for Android may return files without folder paths; the app tells you if so.';
+  if(/SamsungBrowser/.test(ua))t+=' Samsung Internet has not been reported to support folder upload; Chrome is recommended.';
+  t+=' Some pickers hide dot-folders such as .github. A ZIP always includes them.';
+  $('#capNote').textContent=t;
+}
+$('#btnCopyCompat').onclick=()=>copyText(compatText,'Device report copied');
+
+/* ---------- safety nets ---------- */
+window.addEventListener('beforeunload',e=>{if(S.staged.size||S.cur){e.preventDefault();e.returnValue='';}});
+window.addEventListener('offline',()=>log('You are offline. Pushes will fail until the connection is back.','w'));
 
 /* ---------- init (deep links: ?repo=owner/name&branch=main&path=docs) ---------- */
 (function(){
   const q=new URLSearchParams(location.search);
-  $('#token').value=localStorage.getItem('gpm_token')||sessionStorage.getItem('gpm_token')||'';
-  $('#remember').checked=!!localStorage.getItem('gpm_token');
-  $('#repoUrl').value=q.get('repo')||localStorage.getItem('gpm_repo')||'';
+  const th=store.get('mgp_theme');if(th==='light'||th==='dark')document.documentElement.dataset.theme=th;
+  updThemeBtn();
+  $('#token').value=store.get('mgp_token')||sstore.get('mgp_token')||'';
+  $('#remember').checked=!!store.get('mgp_token');
+  $('#repoUrl').value=q.get('repo')||store.get('mgp_repo')||'';
+  $('#ignExtra').value=store.get('mgp_ign')||'';
   if(q.get('path'))$('#target').value=cleanPath(q.get('path'));
   S.wantBranch=q.get('branch')||'';
   if(/\.github\.io$/i.test(location.hostname))$('#remember').closest('.chk').querySelector('span').style.color='var(--wr)';
-  renderPending();
+  renderRecents();renderPending();runCompat();
 })();
 </script>
 </body>
